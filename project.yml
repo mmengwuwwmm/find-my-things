@@ -1,0 +1,35 @@
+name: FindMyThings
+options:
+  bundleIdPrefix: com.mengwu
+packages:
+  Firebase:
+    url: https://github.com/firebase/firebase-ios-sdk.git
+    from: 10.23.0
+  GRDB:
+    url: https://github.com/groue/GRDB.swift.git
+    from: 6.27.0
+targets:
+  FindMyThings:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: FindMyThings
+      - path: FindMyThings/Resources
+        type: file
+    settings:
+      SWIFT_VERSION: "5.0"
+      PRODUCT_NAME: "FindMyThings"
+    dependencies:
+      - package: Firebase
+        product: FirebaseFirestore
+      - package: Firebase
+        product: FirebaseFirestoreSwift
+      - package: Firebase
+        product: FirebaseAuth
+      - package: GRDB
+        product: GRDB
+    info:
+      path: FindMyThings/Info.plist
+      properties:
+        UILaunchStoryboardName: LaunchScreen
